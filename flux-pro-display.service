@@ -1,0 +1,17 @@
+[Unit]
+Description=Antec Flux Pro side display (CPU/GPU temps)
+After=nvidia-persistenced.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/flux-pro-display.py
+Restart=always
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
